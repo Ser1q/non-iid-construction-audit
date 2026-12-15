@@ -1,7 +1,8 @@
 # Non-IID construction audit for federated learning benchmarks
 
-Code and results accompanying the MethodsX article *A reproducible procedure
-for auditing non-IID client partitions in federated learning benchmarks*.
+Code and results for the manuscript *A reproducible procedure for auditing
+non-IID client partitions in federated learning benchmarks* by N. Serik,
+T. Bayan and A. Yazici, in preparation for MethodsX.
 
 The audit tests whether conclusions drawn from a constructed federated
 benchmark are properties of the data or of how the benchmark was built. It
@@ -20,6 +21,15 @@ of a bus operator in Astana, Kazakhstan: one client per bus route, hourly
 next-hour boardings as the target, in three observation windows (winter
 `jan`, summer `jul`, autumn `oct`).
 
+## Main result
+
+On the winter window (4,246,431 fare taps, 77 bus routes as clients), the
+benefit of a shared FedAvg model over purely local training ranged from
++20.6% under a random partition to -14.1% under a Dirichlet partition with
+alpha 0.1. The records were the same in every case. Only the partition
+changed. Full numbers are in `results/paper_numbers.md`, and the
+cross-window results are in `results/cross_window.md`.
+
 ## Requirements
 
 Python 3.10 or later, CPU only.
@@ -33,7 +43,9 @@ pip install -r requirements.txt
 The fare collection records contain pseudonymous card identifiers and cannot
 be shared. The raw exports and processed panels are therefore not included.
 All stored results needed to regenerate the reported numbers and figures are
-included under `results*/`.
+included under `results*/`. The stored results contain only aggregated
+figures per route, such as mean hourly boardings and error metrics. They
+contain no card identifiers and no individual taps.
 
 ## Repository layout
 
@@ -62,7 +74,6 @@ results_jul/          summer window
 results_oct/          autumn window
 results_oct_degenerate/  rejected autumn window that fails Check 5
 figures/fig2_ablation.png  collaboration benefit vs mean EMD, all windows (data of article Fig. 1)
-draft-paper/          manuscript draft
 ```
 
 ## Reproducing
@@ -136,5 +147,4 @@ configuration of each window is stored in `results*/run_config.json`.
 The source code in `src/` is released under the MIT License (see
 `LICENSE`). The stored results in `results*/` and the figures in `figures/`
 are released under the Creative Commons Attribution 4.0 International
-License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The
-manuscript draft in `draft-paper/` is not covered by either license.
+License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
